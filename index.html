@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>馬ペンペン</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#4fb4ea">
+  <meta name="description" content="馬のお尻をペンペンして、前の馬を追い抜かせ！ペンペンしすぎると、ぶっ飛ぶ！">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="馬ペンペン">
+  <meta property="og:description" content="馬のお尻をペンペンして、前の馬を追い抜かせ！ペンペンしすぎると、ぶっ飛ぶ！">
+  <meta property="og:url" content="https://glico800.github.io/iori-uma-penpen/">
+  <meta property="og:image" content="https://glico800.github.io/iori-uma-penpen/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" class="title">
+  <canvas id="cv" role="img" aria-label="牧場を走る4頭の馬"></canvas>
+
+  <!-- 上に出る表示 -->
+  <header>
+    <button id="home" type="button"><span>タイトルに</span><span>戻る</span></button>
+    <p id="rank"><b id="num">4</b>位</p>
+    <button id="mute" type="button" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  </header>
+  <div id="say" aria-live="polite"></div>
+
+  <!-- ペンペンするボタン（画面の左半分と右半分、どこをたたいてもOK） -->
+  <button id="L" class="pen" type="button" aria-label="左をペン"><i></i><span>ペン</span></button>
+  <button id="R" class="pen" type="button" aria-label="右をペン"><i></i><span>ペン</span></button>
+
+  <!-- 最初の画面 -->
+  <section id="title">
+    <h1><span>馬</span><span>ペンペン</span></h1>
+    <div>
+      <p id="best" hidden></p>
+      <div id="courses"></div>
+      <small>声：VOICEVOX:四国めたん、ずんだもん</small>
+    </div>
+  </section>
+
+  <!-- 終わりの画面 -->
+  <section id="end">
+    <h2 id="word"></h2>
+    <div>
+      <p id="note"></p>
+      <button id="next" class="go" type="button"></button>
+      <p class="row"><button id="again" class="sub" type="button">もう1回</button><button id="home2" class="sub" type="button">タイトルに戻る</button></p>
+    </div>
+  </section>
+</main>
+<script src="voice.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

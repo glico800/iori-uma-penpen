@@ -1,0 +1,90 @@
+:root{color-scheme:light;--ink:#3a2418;--paper:#fffaf0;--red:#e8433f;--green:#1f9d55;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#4fb4ea;color:var(--ink);font:16px/1.3 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+main{position:relative;height:100%;overflow:hidden;touch-action:none}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:none}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
+[hidden]{display:none!important}
+
+/* 今の画面（title / race / win / lose）に関係ないものを 隠す */
+main:not(.title) #title,main:not(.win):not(.lose) #end,main:not(.race) .pen{display:none}
+main.title #home,main:not(.race) #rank{visibility:hidden}
+
+/* 上に出る表示 */
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px;pointer-events:none;z-index:2}
+header>*{margin:0;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:var(--paper);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+#home{pointer-events:auto;flex-direction:column;padding:0 9px 2px;font-size:13px;line-height:1.2}
+#home span{display:block}
+#home:active,#mute:active{translate:0 3px;box-shadow:0 1px 0 var(--ink)}
+#rank{width:112px;padding:0 8px 3px;font-size:20px}
+#rank b{font-weight:400;font-size:34px;margin-right:2px}
+#rank.top{background:var(--sun)}
+#mute{pointer-events:auto;flex:none;width:48px;padding:0}
+#mute svg{width:25px;height:25px}
+#mute[aria-pressed=true] .wave,#mute[aria-pressed=false] .off{display:none}
+
+/* ひとこと */
+#say{position:absolute;left:0;right:0;top:142px;text-align:center;pointer-events:none;z-index:1}
+#say span{display:inline-block;padding:.25em .8em .35em;border-radius:999px;background:var(--paper);border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-size:clamp(18px,5.6vw,30px);animation:pop .2s cubic-bezier(.3,1.7,.5,1) both}
+#say span.big{background:none;border:0;box-shadow:none;font-size:clamp(50px,17vw,110px);color:var(--sun);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill}
+#say span.hot{background:var(--red);color:#fff}
+
+/* ペンペンするボタン。next がつくと「次はこっち」。i は拍に合わせて縮む輪 */
+.pen{position:absolute;bottom:clamp(14px,2.6vh,30px);width:min(44vw,300px);height:clamp(104px,19vh,170px);padding:0 0 6px;border:5px solid var(--ink);border-radius:36px;background:#e9dcc2;box-shadow:0 8px 0 var(--ink);z-index:2;font-size:clamp(32px,10vw,54px);pointer-events:none}
+.pen span{position:relative}
+.pen i{position:absolute;inset:-5px;border:6px solid #fff;border-radius:40px;opacity:0;pointer-events:none}
+.pen.next{background:var(--sun)}
+.pen.hit{translate:0 7px;box-shadow:0 1px 0 var(--ink);background:var(--paper)}
+.pen.next i{opacity:.95}
+.hot .pen.next{background:#ff8b7f}
+#L{left:clamp(10px,3vw,40px)}#R{right:clamp(10px,3vw,40px)}
+
+/* 最初の画面と、終わりの画面 */
+section{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(20px,6vh,70px) 14px clamp(12px,2.5vh,34px);text-align:center;pointer-events:none}
+section>div{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(100%,520px)}
+h1,h2,p{margin:0;font-weight:400}
+h1,h2{line-height:1.05;color:var(--paper);-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 7px 0 var(--ink))}
+h1{font-size:clamp(44px,min(19vw,12vh),120px)}
+h1 span{display:block}
+h1 span:nth-child(1){font-size:.9em}
+h1 span:nth-child(2){color:var(--sun);rotate:-3deg}
+h2{font-size:clamp(40px,min(16vw,13vh),110px);white-space:nowrap;animation:pop .4s cubic-bezier(.3,1.7,.5,1) both}
+.win h2{color:var(--sun)}.lose h2{color:#ffc08a}
+#end{padding-top:clamp(72px,11vh,120px)}
+#end p{color:var(--paper);font-size:clamp(17px,5.2vw,26px);line-height:1.5;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+#end .row{display:flex;gap:12px;-webkit-text-stroke:0}
+.go,.sub,#courses button{pointer-events:auto;touch-action:manipulation}
+.go{min-height:70px;padding:8px 36px 12px;border:5px solid var(--paper);border-radius:28px;background:var(--red);color:#fff;font-size:clamp(23px,6.6vw,34px);box-shadow:0 0 0 4px var(--ink),0 9px 0 4px var(--ink);animation:hey .5s ease-in-out infinite alternate}
+.sub{min-height:50px;padding:4px 20px 7px;border:3px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink);font-size:17px;box-shadow:0 4px 0 var(--ink)}
+.go:active,.sub:active{translate:0 4px}
+small{font-size:clamp(11px,3vw,13px);color:var(--paper);padding:3px 12px 4px;border-radius:14px;background:rgba(58,36,24,.85)}
+
+/* コースをえらぶ */
+#best{padding:3px 16px 5px;border-radius:16px;background:var(--paper);border:3px solid var(--ink);font-size:clamp(14px,4vw,18px)}
+#courses{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-bottom:10px}
+#courses button{min-height:78px;padding:4px 2px 8px;border:4px solid var(--paper);border-radius:22px;color:#fff;box-shadow:0 0 0 3px var(--ink),0 7px 0 3px var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+#courses button:active:not(:disabled){translate:0 5px;box-shadow:0 0 0 3px var(--ink),0 2px 0 3px var(--ink)}
+#courses b{font-weight:400;font-size:clamp(20px,6.4vw,30px)}
+#courses span{font-size:13px}
+#courses button:nth-child(1){background:#177fc4}#courses button:nth-child(2){background:#c74e1b}#courses button:nth-child(3){background:#b3202c}#courses button:nth-child(4){background:#4d2a86}
+#courses button:disabled{background:#6d655b;color:#fff;border-color:#c9c1b2;cursor:default}
+#courses .now{animation:hey .5s ease-in-out infinite alternate}
+
+/* 横長の画面 */
+@media (min-aspect-ratio:11/10){
+  #title{padding:12px 28px}
+  #title h1{align-self:flex-end;width:48%;padding-top:4vh;font-size:clamp(40px,min(10vw,21vh),130px)}
+  #title>div{align-self:flex-end;width:44%}
+  #end{padding:clamp(60px,12vh,100px) 14px clamp(12px,6vh,60px) 50%;justify-content:space-evenly}
+  h2{font-size:clamp(34px,min(8vw,16vh),100px)}
+  #courses button{min-height:64px}
+  #say{top:118px}
+  #say span{font-size:clamp(17px,2.6vw,30px)}
+  #say span.big{font-size:clamp(50px,20vh,130px)}
+  .pen{width:min(26vw,320px);height:clamp(96px,30vh,220px)}
+}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes hey{from{transform:scale(1)}to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
